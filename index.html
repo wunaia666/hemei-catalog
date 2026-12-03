@@ -8,6 +8,7 @@
 <meta property="og:title" content="禾美铝艺画册">
 <meta property="og:description" content="108 页产品图册，手机和电脑均可在线浏览。">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="pages/001.webp">
 <title>禾美铝艺｜产品画册</title>
 <style>
 :root{color-scheme:light;--ink:#233b42;--muted:#576367;--paper:#f1efea;--bar:#fcfbf8;--line:#d2d5cf;--accent:#315661;--focus:#19688b}
@@ -21,7 +22,7 @@ button{min-height:44px;min-width:44px;padding:0 10px;background:transparent;bord
 button:hover{background:#e9eeea}
 button:disabled{opacity:.43;cursor:default}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.stage{min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;padding:12px clamp(5px,1.5vw,18px);background:#dbe5eb url("assets/mountains.webp") center 52% / cover no-repeat}
+.stage{min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;padding:12px clamp(5px,1.5vw,18px);background:#d1e3ef url("assets/mountains.webp?v=2") center / cover no-repeat}
 #book{width:100%;height:100%;position:relative;min-width:0;min-height:0;touch-action:pan-y}
 body:has(#scroll-view:not([hidden])) #book{visibility:hidden}
 #book .stf__block{transform:translateX(var(--cover-shift,0px));transition:transform 160ms ease-out}
@@ -118,12 +119,6 @@ nav #mode {font-size:13px}
 }
 body[data-focus="true"] header {display:none}
 body[data-focus="true"] nav {width:min(730px,calc(100vw - 12px))}
-#read-full {grid-area:1/1;align-self:center;justify-self:center;z-index:4;
-  min-height:44px;padding:0 18px;color:white;background:#163746e8;
-  border:1px solid #ffffff80;border-radius:8px;box-shadow:0 3px 15px #102e4a21;
-}
-#read-full:hover {background:#163746}
-#read-full[hidden] {display:none}
 .stage > #book {grid-area:1/1}
 
 
@@ -134,13 +129,6 @@ body[data-focus="true"] nav {width:min(730px,calc(100vw - 12px))}
   --viewer-edge:#d9e7eb;
   --viewer-action:#1c5260;
   --viewer-action-hover:#124450;
-  --viewer-night:#183b47;
-}
-.stage {
-  background-color:#cadde7;
-  background-image:linear-gradient(118deg,#c5dcea3d,#eaf5fa10 55%,#77a5bd22),url("assets/mountains.webp");
-  background-position:center,center 48%;
-  background-size:cover,cover;
 }
 body[data-mode="scroll"] #book {visibility:hidden}
 body[data-mode="book"] #book {visibility:visible}
@@ -160,13 +148,6 @@ nav #full {background:var(--viewer-action);color:white;margin-left:3px}
 nav #full:hover {background:var(--viewer-action-hover)}
 nav #progress {accent-color:#346370}
 nav #page {height:37px;border-color:#c3d5db;background:white}
-#read-full {
-  background:var(--viewer-night);color:white;line-height:1;
-  border-radius:6px;border:1px solid #ffffffe0;padding:0 17px;
-  box-shadow:0 3px 14px #112c3a3a;min-height:44px;
-}
-#read-full:hover {background:#0e2935}
-#read-full[hidden] {display:none}
 #startup {
   z-index:6;inset:auto 0 76px;width:fit-content;margin:auto;
   background:var(--viewer-paper);border-radius:5px;color:var(--viewer-ink);
@@ -179,12 +160,9 @@ nav #page {height:37px;border-color:#c3d5db;background:white}
 }
 #zoom section {max-height:calc(85dvh - 64px)}
 #zoom-sheet {width:max(850px,100%)}
-@media(min-width:591px) {
-  #read-full {align-self:end;margin-block-end:max(80px,10.3dvh)}
-}
 @media(max-width:590px) {
   header {display:none}
-  body[data-mode="scroll"]:not([data-opened="true"]) nav {visibility:hidden}
+  .stage {background-position:63% center}
   :root{--intro-space:max(10px,calc((100dvh - var(--sheet-height)) / 2))}
   nav {bottom:max(6px,env(safe-area-inset-bottom));width:calc(100% - 12px);
        gap:2px;justify-content:space-evenly;padding:4px 3px}
@@ -193,6 +171,9 @@ nav #page {height:37px;border-color:#c3d5db;background:white}
   nav #full{margin-left:0}
   nav #count {font-size:12px}
   #zoom-sheet{width:740px}
+}
+@media(max-width:590px) and (orientation:portrait) {
+  #scroll-view {padding-top:max(var(--intro-space),65dvh)}
 }
 @media(max-width:360px) {
   nav {gap:0}
@@ -207,7 +188,6 @@ nav #page {height:37px;border-color:#c3d5db;background:white}
 <main class="stage" aria-label="画册书页">
   <div id="book"></div>
   <div id="scroll-view" aria-label="连续书页"></div>
-  <button id="read-full" type="button">全屏阅读</button>
   <div id="startup" role="status">正在打开画册</div>
 </main>
 <nav aria-label="页码导航">
@@ -269,7 +249,6 @@ let autoplay;
 let scrollFrame;
 
 
-const readFull = byId('read-full');
 const modeButton = byId('mode');
 
 function warmPages(page) {
@@ -281,10 +260,6 @@ function warmPages(page) {
 
 function showNumber(selected, start, end) {
   current = selected;
-  if (selected !== 1) {
-    readFull.hidden = true;
-    document.body.dataset.opened = 'true';
-  }
   pageField.value = current;
   slider.value = current;
   byId('prev').disabled = start === 1;
@@ -471,13 +446,11 @@ modeButton.addEventListener('click', async () => {
     }
   }
   const number = current;
-  document.body.dataset.opened = 'true';
   scrollMode = !scrollMode;
   scrollView.hidden = !scrollMode;
   document.body.dataset.mode = scrollMode ? 'scroll' : 'book';
   modeButton.textContent = scrollMode ? '翻书' : '滑页';
   stage.setAttribute('aria-hidden', String(scrollMode));
-  readFull.hidden = true;
   if (scrollMode) buildScrollPages();
   jumpTo(number);
 });
@@ -557,10 +530,6 @@ function displayFocus(status) {
   document.body.dataset.focus = String(status);
   fullButton.textContent = status ? '退出' : '全屏';
   fullButton.setAttribute('aria-pressed', String(status));
-  if (status) {
-    readFull.hidden = true;
-    document.body.dataset.opened = 'true';
-  }
 }
 async function toggleFullscreen() {
   if (focusMode) {
@@ -573,12 +542,6 @@ async function toggleFullscreen() {
   catch { /* 不支持浏览器全屏时，进入页面内专注阅读。 */ }
 }
 fullButton.addEventListener('click', toggleFullscreen);
-readFull.addEventListener('click', toggleFullscreen);
-readFull.addEventListener('wheel', event => { scrollView.scrollBy({top:event.deltaY,behavior:'instant'}); readFull.hidden = true; }, {passive:true});
-scrollView.addEventListener('pointerdown', () => {
-  readFull.hidden = true;
-  document.body.dataset.opened = 'true';
-});
 document.addEventListener('fullscreenchange', () => displayFocus(Boolean(document.fullscreenElement)));
 try {
   buildScrollPages();

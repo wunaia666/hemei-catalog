@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d4a">
+<meta name="description" content="禾美铝艺产品画册，108 页庭院门、围栏、凉亭、廊架与屏风。">
+<meta property="og:title" content="禾美铝艺画册">
+<meta property="og:description" content="108 页产品图册，手机和电脑均可在线浏览。">
+<link rel="icon" href="data:,">
+<title>禾美铝艺｜产品画册</title>
+<style>
+:root{color-scheme:light;--ink:#233b42;--muted:#576367;--paper:#f1efea;--bar:#fcfbf8;--line:#d2d5cf;--accent:#315661;--focus:#19688b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;color:var(--ink);background:var(--paper);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+header{min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px clamp(10px,3vw,30px);border-bottom:1px solid var(--line);background:var(--bar)}
+h1{margin:0;font-size:clamp(16px,2.8vw,22px);letter-spacing:.08em;font-weight:700}
+.tools{display:flex;gap:4px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;padding:0 10px;background:transparent;border:1px solid transparent;border-radius:3px;cursor:pointer;white-space:nowrap}
+button:hover{background:#e9eeea}
+button:disabled{opacity:.43;cursor:default}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.stage{min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;padding:12px clamp(5px,1.5vw,18px);background:#dbe5eb url("assets/mountains.webp") center 52% / cover no-repeat}
+#book{width:100%;height:100%;position:relative;min-width:0;min-height:0;touch-action:pan-y}
+body:has(#scroll-view:not([hidden])) #book{visibility:hidden}
+#book .stf__block{transform:translateX(var(--cover-shift,0px));transition:transform 160ms ease-out}
+#book .leaf{overflow:hidden;background:#fff}
+.leaf img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none}
+#startup{position:absolute;pointer-events:none;color:var(--muted);padding:10px}
+nav{background:var(--bar);border-top:1px solid var(--line);min-height:58px;display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,22px);padding:6px 10px max(6px,env(safe-area-inset-bottom))}
+nav button{background:var(--accent);color:white;padding:0 13px}
+nav button:hover{background:#234650}
+form{display:flex;align-items:center;gap:7px;white-space:nowrap}
+input{height:44px;width:62px;text-align:center;border:1px solid var(--line);background:white;border-radius:3px;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+#count{font-variant-numeric:tabular-nums;color:var(--muted)}
+dialog{width:min(680px,calc(100% - 24px));max-height:85dvh;padding:0;color:var(--ink);background:var(--bar);border:1px solid var(--line);border-radius:6px;box-shadow:0 16px 45px #243a4050}
+dialog::backdrop{background:#172528a0}
+.dialog-head{position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line);background:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:5px 16px}
+.dialog-head h2{font-size:17px;margin:0}
+.tiles{padding:12px 14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.tiles button{white-space:normal;padding:5px 5px 6px;border-color:var(--line);text-align:center}
+.tiles button[aria-current="page"]{border-color:var(--accent);background:#e5eeeb}
+.tiles img{display:block;width:100%;aspect-ratio:2021/2800;object-fit:fill;border:1px solid #e2e2dc;background:white;margin-bottom:5px}
+#zoom{width:min(1100px,calc(100% - 16px));max-height:94dvh}
+#zoom section{overflow:auto;background:#d8d9d3;padding:6px;text-align:center}
+#zoom-sheet{width:max(820px,100%);margin:auto;overflow:hidden;background:white}
+#zoom-sheet{aspect-ratio:2021/2800}
+#zoom-image{height:100%;display:block}
+.leaf img.atlas-image,.scroll-page img.atlas-image,#zoom-image.atlas-image{width:200%;max-width:none;object-fit:fill}
+.atlas-image[data-half="right"]{transform:translateX(-50%)}
+.thumbnail{display:block;width:100%;aspect-ratio:96/133;background-image:url("assets/thumbs.webp");background-repeat:no-repeat;background-size:1200% 900%;border:1px solid #e2e2dc;margin-bottom:5px}
+#scroll-view{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:8px 4px;z-index:2}
+.scroll-page{width:min(calc(100% - 8px),calc((100dvh - 125px) * .72179));aspect-ratio:2021 / 2800;margin:0 auto 5px;background:white;overflow:hidden}
+.scroll-page img{display:block;width:100%;height:100%;object-fit:fill}
+#progress{width:clamp(70px,29vw,420px);height:28px;appearance:auto;accent-color:var(--accent)}
+.tiny{font-size:14px;font-weight:600}
+@media(max-width:590px){#progress{display:none} #auto{display:none}}
+@media(max-width:365px){h1{font-size:14px;letter-spacing:0}.tools button{padding-inline:4px;min-width:38px}}
+@media(prefers-reduced-motion:reduce){#book .stf__block{transition:none}}
+#zoom-result[hidden],#startup[hidden]{display:none}
+@media(max-width:480px){header{min-height:54px;padding-inline:8px}.tools{gap:0}.tools button{padding:0 7px;font-size:13px}.stage{padding:7px 3px}nav{min-height:54px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+:root {
+  --reader-ink: #1c3847;
+  --reader-glass: #f7fbfceb;
+  --reader-line: #ffffffbd;
+  --reader-shadow: #14334328;
+  --reader-floor: max(10px, env(safe-area-inset-bottom));
+  --sheet-width: min(calc(100vw - 22px), calc((100dvh - 74px) * .72179));
+  --sheet-height: calc(var(--sheet-width) * 1.38545);
+  --intro-space: max(10px,calc((100dvh - var(--sheet-height)) / 2 - 24px));
+}
+body {display:block;overflow:hidden}
+.stage {position:absolute;inset:0;display:grid;padding:0}
+body[data-mode="book"] .stage {padding:45px 8px 66px}
+header {
+  position:absolute;z-index:5;top:12px;left:14px;min-height:0;
+  padding:4px 12px;border:1px solid var(--reader-line);border-radius:7px;
+  background:var(--reader-glass);color:var(--reader-ink)
+}
+header h1 {font-size:15px;letter-spacing:.08em}
+nav {
+  position:absolute;z-index:5;left:50%;bottom:var(--reader-floor);transform:translateX(-50%);
+  width:min(850px,calc(100vw - 20px));justify-content:center;
+  background:var(--reader-glass);border:1px solid var(--reader-line);
+  border-radius:10px;box-shadow:0 4px 20px var(--reader-shadow);padding:4px 7px;
+  gap:6px;min-height:0;color:var(--reader-ink)
+}
+nav button {background:transparent;color:inherit;padding-inline:9px;min-width:42px;font-size:14px}
+nav button:hover {background:#dceaf1}
+nav button:focus-visible {outline-offset:-2px}
+nav #full {background:#315661;color:white}
+nav #full:hover {background:#234650}
+nav #progress {flex:1;min-width:46px;width:auto;height:32px;border:0}
+nav #page {width:50px;height:38px}
+nav #count {font-size:13px}
+nav #prev,nav #next {font-size:22px}
+nav #auto {font-size:13px}
+nav #mode {font-size:13px}
+#scroll-view {padding:var(--intro-space) 0 calc(var(--intro-space) + 50px);scrollbar-width:none;touch-action:pan-y pinch-zoom}
+#scroll-view::-webkit-scrollbar {display:none}
+.scroll-page {
+  width:var(--sheet-width);margin:0 auto 5px;
+  box-shadow:0 1px 9px #25425139;
+}
+.scroll-page:last-child {margin-bottom:0}
+@media(max-width:590px){
+  :root {--reader-floor:max(8px,env(safe-area-inset-bottom));--intro-space:max(10px,calc((100dvh - var(--sheet-height)) / 2))}
+  header {top:max(10px,env(safe-area-inset-top));left:10px}
+  header h1 {font-size:13px}
+  nav {gap:2px;padding:3px 4px;width:calc(100vw - 12px)}
+  nav button {min-width:41px;padding-inline:5px;font-size:13px}
+  nav #page {width:37px}
+  nav #auto,nav #progress {display:none}
+}
+body[data-focus="true"] header {display:none}
+body[data-focus="true"] nav {width:min(730px,calc(100vw - 12px))}
+#read-full {grid-area:1/1;align-self:center;justify-self:center;z-index:4;
+  min-height:44px;padding:0 18px;color:white;background:#163746e8;
+  border:1px solid #ffffff80;border-radius:8px;box-shadow:0 3px 15px #102e4a21;
+}
+#read-full:hover {background:#163746}
+#read-full[hidden] {display:none}
+.stage > #book {grid-area:1/1}
+
+
+/* 阅览台的尺寸随屏幕变化，页面比例由原画册确定。 */
+:root {
+  --viewer-ink:#183d4a;
+  --viewer-paper:#f8fbfc;
+  --viewer-edge:#d9e7eb;
+  --viewer-action:#1c5260;
+  --viewer-action-hover:#124450;
+  --viewer-night:#183b47;
+}
+.stage {
+  background-color:#cadde7;
+  background-image:linear-gradient(118deg,#c5dcea3d,#eaf5fa10 55%,#77a5bd22),url("assets/mountains.webp");
+  background-position:center,center 48%;
+  background-size:cover,cover;
+}
+body[data-mode="scroll"] #book {visibility:hidden}
+body[data-mode="book"] #book {visibility:visible}
+header {
+  top:max(12px,env(safe-area-inset-top));
+  left:clamp(12px,2.2vw,28px);padding:7px 14px;
+  background:#f8fbfcee;border:1px solid var(--viewer-edge);border-radius:4px;
+}
+header h1 {font-size:14px;font-weight:650;letter-spacing:.12em;color:var(--viewer-ink)}
+nav {
+  bottom:max(13px,env(safe-area-inset-bottom));color:var(--viewer-ink);
+  max-width:850px;background:var(--viewer-paper);border:1px solid var(--viewer-edge);
+  border-radius:7px;box-shadow:0 6px 23px #17354431;gap:4px;
+}
+nav button {border-radius:3px;min-height:44px}
+nav #full {background:var(--viewer-action);color:white;margin-left:3px}
+nav #full:hover {background:var(--viewer-action-hover)}
+nav #progress {accent-color:#346370}
+nav #page {height:37px;border-color:#c3d5db;background:white}
+#read-full {
+  background:var(--viewer-night);color:white;line-height:1;
+  border-radius:6px;border:1px solid #ffffffe0;padding:0 17px;
+  box-shadow:0 3px 14px #112c3a3a;min-height:44px;
+}
+#read-full:hover {background:#0e2935}
+#read-full[hidden] {display:none}
+#startup {
+  z-index:6;inset:auto 0 76px;width:fit-content;margin:auto;
+  background:var(--viewer-paper);border-radius:5px;color:var(--viewer-ink);
+}
+#startup[hidden] {display:none}
+.scroll-page {position:relative}
+.scroll-page:has(img:not([src]))::before {
+  content:attr(aria-label);position:absolute;inset:auto 0 20px;
+  text-align:center;color:#5e747d;font-size:13px;pointer-events:none;
+}
+#zoom section {max-height:calc(85dvh - 64px)}
+#zoom-sheet {width:max(850px,100%)}
+@media(min-width:591px) {
+  #read-full {align-self:end;margin-block-end:max(80px,10.3dvh)}
+}
+@media(max-width:590px) {
+  header {display:none}
+  body[data-mode="scroll"]:not([data-opened="true"]) nav {visibility:hidden}
+  :root{--intro-space:max(10px,calc((100dvh - var(--sheet-height)) / 2))}
+  nav {bottom:max(6px,env(safe-area-inset-bottom));width:calc(100% - 12px);
+       gap:2px;justify-content:space-evenly;padding:4px 3px}
+  nav button{min-width:38px;padding-inline:5px}
+  nav #prev,nav #next{min-width:33px}
+  nav #full{margin-left:0}
+  nav #count {font-size:12px}
+  #zoom-sheet{width:740px}
+}
+@media(max-width:360px) {
+  nav {gap:0}
+  nav button {min-width:35px;padding-inline:4px;font-size:12px}
+  nav #count {font-size:11px}
+}
+
+</style>
+</head>
+<body data-mode="scroll">
+<header><h1>禾美铝艺画册</h1></header>
+<main class="stage" aria-label="画册书页">
+  <div id="book"></div>
+  <div id="scroll-view" aria-label="连续书页"></div>
+  <button id="read-full" type="button">全屏阅读</button>
+  <div id="startup" role="status">正在打开画册</div>
+</main>
+<nav aria-label="页码导航">
+  <button type="button" id="prev" aria-label="上一页">‹</button>
+  <form id="jump">
+    <input type="number" id="page" min="1" max="108" inputmode="numeric" aria-label="输入页码并回车跳转" value="1" required>
+    <span id="count" aria-live="polite"> / 108</span>
+  </form>
+  <input id="progress" type="range" min="1" max="108" value="1" aria-label="画册翻页进度">
+  <button type="button" id="next" aria-label="下一页">›</button>
+  <button type="button" id="show-thumbs">缩略图</button>
+  <button type="button" id="show-zoom">放大</button>
+  <button type="button" id="auto">自动翻页</button>
+  <button type="button" id="mode">翻书</button>
+  <button type="button" id="full">全屏</button>
+</nav>
+<dialog id="thumbs" aria-labelledby="thumb-title">
+  <div class="dialog-head"><h2 id="thumb-title">缩略图</h2><button type="button" data-close>关闭</button></div>
+  <div id="tiles" class="tiles"></div>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <div class="dialog-head"><h2 id="zoom-title">放大查看</h2><button type="button" data-close>关闭</button></div>
+  <section>
+    <p id="zoom-result" role="status" hidden>此页图片未能加载。</p>
+    <div id="zoom-sheet"><img id="zoom-image" alt=""></div>
+  </section>
+</dialog>
+<script>
+'use strict';
+const total = 108;
+const byId = id => document.getElementById(id);
+const pagePath = number => 'pages/' + String(Math.ceil(number / 2)).padStart(3, '0') + '.webp';
+const seedImage = (image, number) => {
+  image.classList.add('atlas-image');
+  image.dataset.half = number % 2 ? 'left' : 'right';
+  image.src = pagePath(number);
+};
+const pageField = byId('page');
+const stage = byId('book');
+const thumbs = byId('thumbs');
+const zoom = byId('zoom');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const numericPage = value => {
+  const number = Number(value);
+  return Number.isInteger(number) ? Math.min(total, Math.max(1, number)) : 1;
+};
+const initial = numericPage(location.hash.slice(1));
+const leafImages = [];
+const fullButton = byId('full');
+let current = initial;
+let viewer;
+let bookReady;
+let changingMode = false;
+const scrollView = byId('scroll-view');
+const slider = byId('progress');
+let scrollMode = true;
+let focusMode = false;
+let autoplay;
+let scrollFrame;
+
+
+const readFull = byId('read-full');
+const modeButton = byId('mode');
+
+function warmPages(page) {
+  for (let number = Math.max(1, page - 4); number <= Math.min(total, page + 5); number++) {
+    const image = leafImages[number - 1];
+    if (!image.hasAttribute('src')) seedImage(image, number);
+  }
+}
+
+function showNumber(selected, start, end) {
+  current = selected;
+  if (selected !== 1) {
+    readFull.hidden = true;
+    document.body.dataset.opened = 'true';
+  }
+  pageField.value = current;
+  slider.value = current;
+  byId('prev').disabled = start === 1;
+  byId('next').disabled = end === total;
+  byId('count').setAttribute('aria-label', start !== end ? '显示第 ' + start + ' 至 ' + end + ' 页，共 ' + total + ' 页' : '当前第 ' + current + ' 页，共 ' + total + ' 页');
+  try { history.replaceState(null, '', '#' + current); } catch { /* 本地浏览器可能限制历史记录。 */ }
+  if (end === total && autoplay) stopAuto();
+}
+
+function centerCover() {
+  const layout = viewer.getBoundsRect();
+  const portrait = viewer.getOrientation() === 'portrait';
+  const start = viewer.getCurrentPageIndex() + 1;
+  let shift = 0;
+  if (!portrait && start === 1) shift = -layout.pageWidth / 2;
+  if (!portrait && start === total) shift = layout.pageWidth / 2;
+  stage.style.setProperty('--cover-shift', shift + 'px');
+}
+
+function syncPage(page, preferred = current) {
+  if (scrollMode) return;
+  const start = numericPage(page);
+  const double = viewer.getOrientation() === 'landscape' && start > 1 && start < total;
+  const end = start + Number(double);
+  const selected = preferred >= start && preferred <= end ? preferred : start;
+  warmPages(selected);
+  showNumber(selected, start, end);
+  centerCover();
+}
+
+function jumpTo(page) {
+  const target = numericPage(page);
+  if (scrollMode) {
+    prepareNearby(target);
+    const leaf = scrollView.children[target - 1];
+    const top = target === 1 ? 0 : leaf.offsetTop - (scrollView.clientHeight - leaf.clientHeight) / 2;
+    scrollView.scrollTo({top,behavior:'instant'});
+    showNumber(target, target, target);
+    return;
+  }
+  warmPages(target);
+  viewer.turnToPage(target - 1);
+  syncPage(viewer.getCurrentPageIndex() + 1, target);
+}
+
+function turn(forward) {
+  if (scrollMode) {
+    jumpTo(current + (forward ? 1 : -1));
+    return;
+  }
+  if (motion.matches) {
+    if (forward) viewer.turnToNextPage();
+    else viewer.turnToPrevPage();
+  } else if (forward) {
+    viewer.flipNext('top');
+  } else {
+    viewer.flipPrev('top');
+  }
+}
+
+function initBook(ready) {
+  const fragment = document.createDocumentFragment();
+  for (let page = 1; page <= total; page++) {
+    const leaf = document.createElement('article');
+    leaf.className = 'leaf';
+    const image = document.createElement('img');
+    image.alt = page === 1 ? '禾美铝艺画册封面' : page === total ? '禾美铝艺画册封底' : '禾美铝艺画册第 ' + page + ' 页';
+    image.draggable = false;
+    image.decoding = 'async';
+    leafImages.push(image);
+    leaf.append(image);
+    fragment.append(leaf);
+  }
+  stage.append(fragment);
+  warmPages(initial);
+  viewer = new St.PageFlip(stage, {
+    startPage: current - 1, width: 595, height: 825, size: 'stretch',
+    minWidth: 345, maxWidth: 1320, minHeight: 180, maxHeight: 1830,
+    usePortrait: true, autoSize: false, showCover: true, drawShadow: true,
+    maxShadowOpacity: 0.32, flippingTime: motion.matches ? 120 : 680,
+    showPageCorners: !motion.matches, mobileScrollSupport: false,
+    swipeDistance: 25
+  });
+  viewer.on('init', ready);
+  viewer.on('flip', event => syncPage(event.data + 1));
+  viewer.on('changeOrientation', () => {
+    requestAnimationFrame(() => syncPage(viewer.getCurrentPageIndex() + 1));
+  });
+  viewer.loadFromHTML(stage.querySelectorAll('.leaf'));
+}
+
+function stopAuto() {
+  clearInterval(autoplay);
+  autoplay = undefined;
+  byId('auto').textContent = '自动翻页';
+}
+
+function prepareNearby(page) {
+  for (let number = Math.max(1,page - 1); number <= Math.min(total,page + 3); number++) {
+    const image = scrollView.children[number - 1].firstElementChild;
+    if (!image.hasAttribute('src')) seedImage(image, number);
+  }
+}
+
+function buildScrollPages() {
+  if (scrollView.childElementCount) return;
+  const pages = document.createDocumentFragment();
+  for (let number = 1; number <= total; number++) {
+    const leaf = document.createElement('article');
+    leaf.className = 'scroll-page';
+    leaf.dataset.number = number;
+    leaf.setAttribute('aria-label', '第 ' + number + ' 页');
+    const image = document.createElement('img');
+    image.alt = number === 1 ? '禾美铝艺画册封面' : number === total ? '禾美铝艺画册封底' : '禾美铝艺画册第 ' + number + ' 页';
+    image.decoding = 'async';
+    if (number === 1) image.fetchPriority = 'high';
+    leaf.append(image);
+    pages.append(leaf);
+  }
+  scrollView.append(pages);
+  prepareNearby(initial);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const image = entry.target.firstElementChild;
+        if (!image.hasAttribute('src')) seedImage(image, Number(entry.target.dataset.number));
+        observer.unobserve(entry.target);
+      });
+    }, {root:scrollView, rootMargin:'100% 0px'});
+    Array.from(scrollView.children).forEach(leaf => observer.observe(leaf));
+  }
+}
+scrollView.addEventListener('scroll', () => {
+  if (scrollFrame) cancelAnimationFrame(scrollFrame);
+  scrollFrame = requestAnimationFrame(() => {
+    if (!scrollMode) return;
+    const pitch = scrollView.children[1].offsetTop - scrollView.children[0].offsetTop;
+    const mid = scrollView.scrollTop + scrollView.clientHeight / 2;
+    const number = numericPage(Math.floor((mid - scrollView.children[0].offsetTop) / pitch) + 1);
+    if (number !== current) {
+      prepareNearby(number);
+      showNumber(number, number, number);
+    }
+  });
+}, {passive:true});
+
+function loadBookEngine() {
+  if (bookReady) return bookReady;
+  bookReady = new Promise((resolve,reject) => {
+    const script = document.createElement('script');
+    script.src = 'assets/page-flip.js';
+    script.onload = () => {
+      try { initBook(() => resolve()); }
+      catch (error) { reject(error); }
+    };
+    script.onerror = () => { script.remove(); reject(new Error('翻书组件连接失败')); };
+    document.head.append(script);
+  }).catch(error => {
+    bookReady = undefined;
+    throw error;
+  });
+  return bookReady;
+}
+
+modeButton.addEventListener('click', async () => {
+  if (changingMode) return;
+  if (scrollMode && !viewer) {
+    changingMode = true;
+    modeButton.disabled = true;
+    const status = byId('startup');
+    status.textContent = '正在加载翻书模式';
+    status.hidden = false;
+    try {
+      await loadBookEngine();
+      status.hidden = true;
+    } catch {
+      status.textContent = '翻书模式加载失败，可以继续滑页';
+      setTimeout(() => { status.hidden = true; }, 4200);
+      return;
+    } finally {
+      modeButton.disabled = false;
+      changingMode = false;
+    }
+  }
+  const number = current;
+  document.body.dataset.opened = 'true';
+  scrollMode = !scrollMode;
+  scrollView.hidden = !scrollMode;
+  document.body.dataset.mode = scrollMode ? 'scroll' : 'book';
+  modeButton.textContent = scrollMode ? '翻书' : '滑页';
+  stage.setAttribute('aria-hidden', String(scrollMode));
+  readFull.hidden = true;
+  if (scrollMode) buildScrollPages();
+  jumpTo(number);
+});
+slider.addEventListener('change', () => jumpTo(slider.value));
+byId('auto').addEventListener('click', () => {
+  if (autoplay) {
+    stopAuto();
+    return;
+  }
+  if (current === total) jumpTo(1);
+  byId('auto').textContent = '暂停翻页';
+  autoplay = setInterval(() => turn(true), 3500);
+});
+window.addEventListener('resize', () => {
+  if (viewer && !scrollMode) requestAnimationFrame(centerCover);
+}, {passive:true});
+
+byId('prev').addEventListener('click', () => turn(false));
+byId('next').addEventListener('click', () => turn(true));
+byId('jump').addEventListener('submit', event => {
+  event.preventDefault();
+  jumpTo(pageField.value);
+});
+window.addEventListener('hashchange', () => jumpTo(location.hash.slice(1)));
+document.addEventListener('keydown', event => {
+  if (thumbs.open || zoom.open || /^INPUT$/.test(document.activeElement.tagName)) return;
+  const tasks = {ArrowLeft: () => turn(false), ArrowRight: () => turn(true), Home: () => jumpTo(1), End: () => jumpTo(total)};
+  if (Object.prototype.hasOwnProperty.call(tasks, event.key)) {
+    event.preventDefault();
+    tasks[event.key]();
+  }
+});
+byId('show-thumbs').addEventListener('click', () => {
+  const tiles = byId('tiles');
+  if (!tiles.hasChildNodes()) {
+    const options = document.createDocumentFragment();
+    for (let page = 1; page <= total; page++) {
+      const item = document.createElement('button');
+      const image = document.createElement('span');
+      item.type = 'button';
+      item.dataset.page = page;
+      image.className = 'thumbnail';
+      image.setAttribute('aria-hidden','true');
+      const column = (page - 1) % 12;
+      const row = Math.floor((page - 1) / 12);
+      image.style.backgroundPosition = (column / 11 * 100) + '% ' + (row / 8 * 100) + '%';
+      item.append(image, '第 ' + page + ' 页');
+      item.addEventListener('click', () => {
+        thumbs.close();
+        jumpTo(page);
+      });
+      options.append(item);
+    }
+    tiles.append(options);
+  }
+  tiles.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  const active = tiles.querySelector('[data-page="' + current + '"]');
+  active.setAttribute('aria-current', 'page');
+  thumbs.showModal();
+  active.scrollIntoView({block:'nearest'});
+});
+byId('show-zoom').addEventListener('click', () => {
+  const image = byId('zoom-image');
+  byId('zoom-title').textContent = '第 ' + current + ' 页';
+  byId('zoom-result').hidden = true;
+  image.alt = '画册第 ' + current + ' 页放大图';
+  seedImage(image, current);
+  zoom.showModal();
+  zoom.querySelector('section').scrollTo(0, 0);
+});
+stage.addEventListener('dblclick', () => byId('show-zoom').click());
+scrollView.addEventListener('dblclick', () => byId('show-zoom').click());
+byId('zoom-image').addEventListener('error', () => { byId('zoom-result').hidden = false; });
+document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+function displayFocus(status) {
+  focusMode = status;
+  document.body.dataset.focus = String(status);
+  fullButton.textContent = status ? '退出' : '全屏';
+  fullButton.setAttribute('aria-pressed', String(status));
+  if (status) {
+    readFull.hidden = true;
+    document.body.dataset.opened = 'true';
+  }
+}
+async function toggleFullscreen() {
+  if (focusMode) {
+    displayFocus(false);
+    if (document.fullscreenElement) await document.exitFullscreen();
+    return;
+  }
+  displayFocus(true);
+  try { await document.documentElement.requestFullscreen?.(); }
+  catch { /* 不支持浏览器全屏时，进入页面内专注阅读。 */ }
+}
+fullButton.addEventListener('click', toggleFullscreen);
+readFull.addEventListener('click', toggleFullscreen);
+readFull.addEventListener('wheel', event => { scrollView.scrollBy({top:event.deltaY,behavior:'instant'}); readFull.hidden = true; }, {passive:true});
+scrollView.addEventListener('pointerdown', () => {
+  readFull.hidden = true;
+  document.body.dataset.opened = 'true';
+});
+document.addEventListener('fullscreenchange', () => displayFocus(Boolean(document.fullscreenElement)));
+try {
+  buildScrollPages();
+  stage.setAttribute('aria-hidden','true');
+  jumpTo(initial);
+  byId('startup').hidden = true;
+} catch {
+  byId('startup').textContent = '页面加载失败，请刷新重试。';
+}
+</script>
+</body>
+</html>
+
+
